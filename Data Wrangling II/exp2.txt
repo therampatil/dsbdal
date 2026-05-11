@@ -1,0 +1,115 @@
+Create Dataset
+↓
+Find Missing Values
+↓
+Handle Missing Values
+↓
+Find Outliers
+↓
+Handle Outliers
+↓
+Apply Transformation
+↓
+Analyze Final Data
+
+
+
+import pandas as pd
+from sklearn.preprocessing import MinMaxScaler, PowerTransformer
+
+data = {
+    'ID': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+
+    'Name': [
+        'Ram', 'Amit', 'Sneha', 'Priya', 'Karan',
+        'Neha', 'Rahul', 'Pooja', 'Arjun', 'Kavya',
+        'Om', 'Riya', 'Aditya', 'Meera', 'Yash'
+    ],
+
+    'Gender': [
+        'Male', 'Male', 'Female', 'Female', 'Male',
+        'Female', 'Male', 'Female', 'Male', 'Female',
+        'Male', 'Female', 'Male', 'Female', 'Male'
+    ],
+
+    'Age': [
+        20, 21, 19, 20, 22,
+        21, 20, 19, 23, 20,
+        21, 20, 22, 19, 21
+    ],
+
+    'Math_Score': [
+        85, 88, 92, 45, 76,
+        89, 150, 67, 72, 81,
+        77, 90, 60, 86, 91
+    ],
+
+    'Science_Score': [
+        78, 82, None, 50, 72,
+        85, 96, 70, 68, 79,
+        73, 88, 58, 84, 89
+    ],
+
+    'Attendance': [
+        90, 85, 95, 60, 80,
+        88, 200, 75, 78, 84,
+        82, 92, 70, 89, 93
+    ]
+}
+
+# Load dataset
+df = pd.DataFrame(data)
+
+# Missing values
+print(df.isnull().sum())
+
+# fill missing values
+df.fillna(df.mean(numeric_only=True), inplace=True)
+
+
+# Outlier detection
+
+Q1 = df['Math_Score'].quantile(0.25)
+Q3 = df['Math_Score'].quantile(0.75)
+
+IQR = Q3 - Q1
+
+lower_limit = Q1 - 1.5 * IQR
+upper_limit = Q3 + 1.5 * IQR
+
+outliers = df[
+    (df['Math_Score'] < lower_limit) |
+    (df['Math_Score'] > upper_limit)
+]
+
+print(outliers)
+
+
+
+# Replace outliers with mean
+mean_value = df['Math_Score'].mean()
+
+df.loc[
+    (df['Math_Score'] < lower_limit) |
+    (df['Math_Score'] > upper_limit),
+    'Math_Score'
+] = mean_value
+
+print("\nDataset After Handling Outliers:")
+print(df)
+
+
+# Power Transformation
+
+pt = PowerTransformer()
+
+df[['Math_Score']] = pt.fit_transform(df[['Math_Score']])
+
+print("\nDataset After Power Transformation:")
+print(df)
+
+
+# 8. Statistical Summary
+
+print(df.describe())
+

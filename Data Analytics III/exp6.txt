@@ -1,0 +1,105 @@
+Load Dataset
+↓
+Select Features and Target
+↓
+Split Training and Testing Data
+↓
+Train Naïve Bayes Model
+↓
+Predict Results
+↓
+Generate Confusion Matrix
+↓
+Calculate Evaluation Metrics
+
+
+# Import libraries
+import pandas as pd
+
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.naive_bayes import GaussianNB
+from sklearn.metrics import confusion_matrix
+from sklearn.metrics import accuracy_score
+from sklearn.metrics import precision_score
+from sklearn.metrics import recall_score
+
+# ------------------------------------------------
+# Load Iris Dataset
+
+iris = load_iris()
+
+X = iris.data
+y = iris.target
+y = (y == 0).astype(int)
+
+# ------------------------------------------------
+# Split Dataset
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.25,
+    random_state=0
+)
+
+# ------------------------------------------------
+# Train Naive Bayes Model
+
+model = GaussianNB()
+
+model.fit(X_train, y_train)
+
+# ------------------------------------------------
+# Predict Test Data
+
+y_pred = model.predict(X_test)
+
+print(y_pred)
+
+# ------------------------------------------------
+# Confusion Matrix
+ 
+cm = confusion_matrix(y_test, y_pred)
+print(cm)
+
+# ------------------------------------------------
+# Extract TP, TN, FP, FN
+
+TN = cm[0][0]
+FP = cm[0][1]
+FN = cm[1][0]
+TP = cm[1][1]
+
+print("\nTrue Positive:", TP)
+print("True Negative:", TN)
+print("False Positive:", FP)
+print("False Negative:", FN)
+
+# ------------------------------------------------
+# Accuracy
+
+accuracy = accuracy_score(y_test, y_pred)
+
+print("\nAccuracy:", accuracy)
+
+# ------------------------------------------------
+# Error Rate
+# ------------------------------------------------
+error_rate = 1 - accuracy
+
+print("Error Rate:", error_rate)
+
+# ------------------------------------------------
+# Precision
+# ------------------------------------------------
+precision = precision_score(y_test, y_pred)
+
+print("Precision:", precision)
+
+# ------------------------------------------------
+# Recall
+# ------------------------------------------------
+recall = recall_score(y_test, y_pred)
+
+print("Recall:", recall)

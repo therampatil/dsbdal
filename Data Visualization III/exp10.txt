@@ -1,0 +1,58 @@
+# Import libraries
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Load Iris dataset
+iris = sns.load_dataset('iris')
+
+# ------------------------------------------------
+# 1. Display Features and Data Types
+# ------------------------------------------------
+print(iris.head())
+print(iris.dtypes)
+
+
+features = [
+    'sepal_length',
+    'sepal_width',
+    'petal_length',
+    'petal_width'
+]
+
+
+# ------------------------------------------------
+# 2. Histograms for Each Feature
+
+for feature in features:
+
+    sns.histplot(
+        data=iris,
+        x=feature,
+        kde=True
+    )
+    plt.show()
+
+# ------------------------------------------------
+# 3. Box Plot for Each Feature
+
+for feature in features:
+
+
+    sns.boxplot(
+        x=iris[feature]
+    )
+    plt.show()
+
+# ------------------------------------------------
+# 4. Boxplot with Species Comparison
+
+for feature in features:
+
+    sns.boxplot(
+        x='species',
+        y=feature,
+        data=iris
+    )
+
+    plt.show()

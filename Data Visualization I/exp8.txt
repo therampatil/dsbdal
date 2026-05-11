@@ -1,0 +1,43 @@
+
+
+# Import libraries
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Load Titanic dataset
+titanic = sns.load_dataset('titanic')
+
+# 1. Histogram Plot for Fare Distribution
+sns.histplot(titanic['fare'], kde=True)
+plt.show()
+
+# 2. Joint Plot
+sns.jointplot(x='age', y='fare', data=titanic)
+plt.show()
+
+# 3. Pair Plot
+sns.pairplot(
+    titanic[['age', 'fare', 'pclass', 'survived']],
+    hue='survived'
+)
+plt.show()
+
+# 4. Rug Plot
+sns.rugplot(x='fare', data=titanic)
+plt.show()
+
+# 5. Bar Plot
+sns.barplot(x='sex', y='survived', data=titanic)
+plt.show()
+
+# 6. Count Plot
+sns.countplot(x='pclass', hue='survived', data=titanic)
+plt.show()
+
+# 7. Box Plot
+sns.boxplot(x='pclass', y='age', data=titanic)
+plt.show()
+
+# 8. Violin Plot
+sns.violinplot(x='sex', y='age', data=titanic)
+plt.show()

@@ -1,0 +1,60 @@
+Import Libraries
+↓
+Load Dataset
+↓
+Check Dataset Information
+↓
+Find Missing Values
+↓
+Clean Data
+↓
+Convert Data Types
+↓
+Normalize/Format Data
+↓
+Convert Categorical Data
+↓
+Display Results
+
+
+
+
+# Step 1: Import Libraries
+import pandas as pd
+import numpy as np
+from sklearn.preprocessing import LabelEncoder
+
+# Step 2: Load Dataset
+df = pd.read_csv("test.csv")
+
+# Step 3: Display Dataset
+print(df.head())
+
+
+# Step 4: Dataset Information
+print(df.info())
+
+# Step 5: Check Dimensions
+print(df.shape)
+
+# Step 6: Statistical Summary
+print(df.describe())
+
+# Step 7: Check Missing Values
+print(df.isnull().sum())
+
+# Step 8: Fill Missing Values
+df.fillna(df.mean(numeric_only=True), inplace=True)
+
+# Step 9: Remove Duplicate Rows
+df.drop_duplicates(inplace=True)
+
+# Step 10: Check Data Types
+print(df.dtypes)
+
+# Step 11: Convert Data Type
+df['Age'] = df['Age'].astype(int)
+
+
+# Step 12: Final Dataset
+print(df.head())

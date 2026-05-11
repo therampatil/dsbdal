@@ -1,0 +1,58 @@
+Load Dataset
+↓
+Identify Numerical and Categorical Variables
+↓
+Group Data
+↓
+Calculate Statistics
+↓
+Interpret Results
+
+import pandas as pd
+
+
+CODE FOR TASK 1
+
+# Load dataset
+df = pd.read_csv("student.csv")
+
+# Display first 5 rows
+print(df.head())
+
+# Group data by Gender and calculate statistics for Age
+grouped = df.groupby('Gender')['Age']
+
+print(grouped.mean())
+
+print(grouped.median())
+
+print(grouped.min())
+
+print(grouped.max())
+
+print(grouped.std())
+
+
+
+
+CODE FOR TASK 2
+
+import pandas as pd
+
+# Load iris dataset
+df = pd.read_csv("Iris.csv")
+
+# Display first 5 rows
+print(df.head())
+
+# Group dataset by species
+grouped = df.groupby('species')
+
+# Display mean
+print(grouped.mean())
+
+# Display standard deviation
+print(grouped.std())
+
+# Display percentile and other statistics
+print(grouped.describe())
